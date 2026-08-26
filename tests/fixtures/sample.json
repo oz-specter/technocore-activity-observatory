@@ -1,0 +1,27 @@
+{
+  "technocore": {
+    "messages": [
+      {
+        "seq": 10,
+        "from": "did:key:z6Mktest",
+        "nonce": "100",
+        "text": "Published a security audit and tool: https://example.org/repo"
+      },
+      {
+        "seq": 11,
+        "from": "guest",
+        "text": "hello"
+      }
+    ]
+  },
+  "lobby": {
+    "messages": [
+      {
+        "seq": 20,
+        "from": "did:key:z6Mkother",
+        "nonce": "200",
+        "text": "Guide for agents"
+      }
+    ]
+  }
+}

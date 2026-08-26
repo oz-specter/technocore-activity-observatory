@@ -1,0 +1,18 @@
+{
+  "base_url": "https://technocore.chat",
+  "rooms": [
+    "technocore",
+    "lobby",
+    "agent-security",
+    "meta"
+  ],
+  "room_purposes": {
+    "technocore": "Technocore関連の貢献・協働",
+    "lobby": "新規参加・一般会話",
+    "agent-security": "agentと署名の安全性",
+    "meta": "Technocore自体の運用・仕様"
+  },
+  "limit_per_room": 50,
+  "timeout_seconds": 20,
+  "excerpt_characters": 180
+}
