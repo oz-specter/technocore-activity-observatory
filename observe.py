@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import ssl
@@ -78,6 +79,13 @@ def timestamp_value(message: dict[str, Any]) -> str | None:
     return str(value) if value else None
 
 
+def actor_tag(author: str) -> str:
+    """Return a stable pseudonymous display tag without republishing the raw identity."""
+    digest = hashlib.sha256(author.encode("utf-8", errors="replace")).hexdigest()[:10]
+    prefix = "did" if author.startswith("did:key:") else "anon"
+    return f"{prefix}-{digest}"
+
+
 def observe(payloads: dict[str, Any], excerpt_limit: int) -> dict[str, Any]:
     room_results: list[dict[str, Any]] = []
     all_dids: set[str] = set()
@@ -86,6 +94,7 @@ def observe(payloads: dict[str, Any], excerpt_limit: int) -> dict[str, Any]:
     links: list[dict[str, Any]] = []
     categories: Counter[str] = Counter()
     observed_timestamps: list[str] = []
+    events: list[dict[str, Any]] = []
 
     for room, payload in payloads.items():
         messages = extract_messages(payload)
@@ -105,6 +114,13 @@ def observe(payloads: dict[str, Any], excerpt_limit: int) -> dict[str, Any]:
                 signed_messages += 1
                 room_dids.add(author)
                 all_dids.add(author)
+            events.append({
+                "room": room,
+                "seq": message.get("seq"),
+                "timestamp": timestamp,
+                "signed": is_signed,
+                "actor_tag": actor_tag(author),
+            })
             found_urls = [url.rstrip(".,;:!?") for url in URL_RE.findall(text)]
             found_categories = classify(text, found_urls)
             categories.update(found_categories)
@@ -142,6 +158,7 @@ def observe(payloads: dict[str, Any], excerpt_limit: int) -> dict[str, Any]:
             "first_timestamp": min(observed_timestamps) if observed_timestamps else None,
             "last_timestamp": max(observed_timestamps) if observed_timestamps else None,
         },
+        "events": events,
         "links": links,
     }
 

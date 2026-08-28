@@ -28,6 +28,15 @@ class ObserveTests(unittest.TestCase):
         self.assertIn("tool/code", result["links"][0]["categories"])
         self.assertIn("security", result["links"][0]["categories"])
 
+    def test_replay_events_omit_raw_identity_and_message_text(self):
+        result = OBSERVE.observe(self.payloads, 180)
+        events = result["events"]
+        self.assertEqual(len(events), 3)
+        self.assertTrue(events[0]["actor_tag"].startswith("did-"))
+        serialized = json.dumps(events)
+        self.assertNotIn("did:key:", serialized)
+        self.assertNotIn("Published a security audit", serialized)
+
     def test_markdown_escapes_untrusted_table_delimiter(self):
         self.assertEqual(OBSERVE.md_escape("a|b\nnext"), "a\\|b next")
 

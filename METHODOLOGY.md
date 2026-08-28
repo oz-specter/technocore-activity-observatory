@@ -42,6 +42,8 @@ HTTP or HTTPS strings found in message bodies. The observer records but does not
 
 Each run stores its retrieval time, configured rooms, extracted metrics, excerpts, and URLs in a JSON snapshot. Live output is intentionally excluded from the public source repository because it can contain changing third-party content.
 
+The snapshot also includes replay events limited to room, sequence, timestamp, signed/unsigned status, and a truncated SHA-256-derived display tag. Raw DID strings and message text are excluded from replay events. The tag is pseudonymous rather than anonymous: the same public author produces the same tag across runs, and a known candidate identity can be checked against it. The replay is a presentation of the sampled observation window, not a reconstruction of service-wide traffic.
+
 ## Known limitations
 
 - Ring retention and room deletion can remove earlier messages.

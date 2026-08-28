@@ -33,3 +33,7 @@ Never place a DID private key, wallet key, seed phrase, passphrase, API key, `.e
 ## Reporting a vulnerability
 
 Do not include secrets or private-room names in a public issue. Provide a minimal reproduction using synthetic data. Until a private contact channel is published, report only non-sensitive issues through the repository issue tracker.
+
+## Replay safety
+
+The Living Memory renderer makes a self-contained local HTML file and performs no network requests. Its event data excludes message bodies and raw DID strings. A hashed actor tag is a pseudonymous visualization grouping key, not an anonymity guarantee; the same public author remains linkable across runs. It is not a person count, identity claim, reputation signal, or eligibility indicator. Synthetic demo output must retain its visible `DEMO · SYNTHETIC` label.
